@@ -1,9 +1,9 @@
 # Use a slim Python image for the production stage
-FROM python:3.12-slim as builder
+FROM python:3.12-slim AS builder
 
 # Set build-time environment variables
-ENV PYTHONDONTWRITEBYTECODE 1
-ENV PYTHONUNBUFFERED 1
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
 
 WORKDIR /app
 
@@ -29,8 +29,11 @@ COPY --from=builder /usr/local/bin /usr/local/bin
 # Copy application code
 COPY . .
 
-# Expose the FastAPI port
+# Ensure data directory exists for SQLite policy storage (or volume mount)
+RUN mkdir -p /app/data
+
+# Expose the default FastAPI port (PaaS platforms may override via PORT)
 EXPOSE 8000
 
-# Run the application
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+# Run a single Uvicorn worker (in-memory scan_manager state requires 1 worker)
+CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]
