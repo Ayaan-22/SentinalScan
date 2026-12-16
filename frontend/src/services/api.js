@@ -26,13 +26,39 @@ export function hasApiKey() {
 }
 
 export function getFriendlyApiError(error) {
+  const status = error?.response?.status;
   const detail = error?.response?.data?.detail;
+  const retryAfter = error?.response?.headers?.["retry-after"];
+
+  if (status === 429) {
+    const base =
+      typeof detail === "string" ? detail : "Too many requests. Slow down and retry.";
+    return retryAfter ? `${base} (retry in ${retryAfter}s)` : base;
+  }
+  if (status === 413) {
+    return "Request payload is too large. Reduce the request size and try again.";
+  }
+  if (status === 401) {
+    return "Missing API key. Enter the key configured on the backend.";
+  }
+  if (status === 403) {
+    return typeof detail === "string"
+      ? detail
+      : "Invalid API key. Check that it matches SENTINAL_API_KEY.";
+  }
   if (Array.isArray(detail)) {
     return detail.map((item) => item.msg || item.message).filter(Boolean).join("; ");
   }
   if (typeof detail === "string") return detail;
-  if (error?.response?.status === 401) return "Missing API key. Enter the key configured on the backend.";
-  if (error?.response?.status === 403) return "Invalid API key. Check that it matches SENTINAL_API_KEY.";
+  if (status >= 500) {
+    return "Scan engine encountered an error or is waking up. Please try again shortly.";
+  }
+  if (error?.code === "ECONNABORTED") {
+    return "Connection timed out. If the backend is waking up, wait ~50s and retry.";
+  }
+  if (!error?.response) {
+    return "Cannot reach the scan engine. Check your connection or wait ~50s if the backend is waking up.";
+  }
   return error?.message || "Request failed";
 }
 
@@ -57,7 +83,7 @@ export const scanApi = {
     return data;
   },
   health: async () => {
-    const { data } = await axios.get(`${getApiRoot()}/health`, { timeout: 2500 });
+    const { data } = await axios.get(`${getApiRoot()}/health`, { timeout: 10000 });
     return data;
   },
 

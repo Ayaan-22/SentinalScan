@@ -21,6 +21,8 @@ services:
         value: INFO
       - key: SENTINAL_LOG_FORMAT
         value: json
+      - key: SENTINAL_ENABLE_DOCS
+        value: "false"
       - key: SENTINAL_SCAN_POLICY_DB
         value: /app/data/scan-policy.sqlite3
       - key: SENTINAL_BACKEND_CORS_ORIGINS

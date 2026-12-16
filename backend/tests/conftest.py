@@ -12,7 +12,10 @@ os.environ["SENTINAL_API_KEY"] = "ci_test_key_abcdefghijklmnop12345678"
 def offline_and_isolated_policies(monkeypatch, tmp_path):
     """No test may reach a real target; MockTransport fixtures remain available."""
     from app.core.config import settings
+    from app.middleware import RateLimitMiddleware
     from app.services.scanner.manager import scan_manager
+
+    RateLimitMiddleware.reset_all()
 
     async def deny_network(*args, **kwargs):
         raise AssertionError("Real outbound HTTP is forbidden in the offline suite")

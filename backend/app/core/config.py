@@ -37,6 +37,14 @@ class Settings(BaseSettings):
     LOG_LEVEL: str = "INFO"
     LOG_FORMAT: str = "json"
 
+    # Security & Rate Limiting
+    ENABLE_DOCS: bool = True
+    MAX_REQUEST_BODY_BYTES: int = 1_048_576
+    RATE_LIMIT_WINDOW_SECONDS: int = 60
+    RATE_LIMIT_REQUESTS_PER_WINDOW: int = 120
+    RATE_LIMIT_SCAN_STARTS_PER_WINDOW: int = 10
+    RATE_LIMIT_AUTH_FAILURES_PER_WINDOW: int = 10
+
     # Scanner Defaults
     DEFAULT_MAX_PAGES: int = 50
     DEFAULT_WORKERS: int = 5

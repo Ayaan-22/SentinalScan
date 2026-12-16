@@ -115,9 +115,9 @@ export function ScanForm({ onScanStarted, onStop, isScanning, stopPending }) {
         <fieldset className="policy-controls">
           <legend>Execution policy</legend>
           {[
-            ["passive", "Passive — captured traffic only (default)"],
-            ["safe-active", "Safe-active — approved GET / HEAD endpoints"],
-            ["custom-active", "Custom-active — approved endpoint / method pairs"],
+            ["passive", "Passive: captured traffic only (default)"],
+            ["safe-active", "Safe-active: approved GET / HEAD endpoints"],
+            ["custom-active", "Custom-active: approved endpoint / method pairs"],
           ].map(([mode, label]) => (
             <label className="field-label" key={mode}>
               <input type="radio" name="scan-mode" value={mode} checked={options.mode === mode}

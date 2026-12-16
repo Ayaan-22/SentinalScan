@@ -15,6 +15,7 @@ import {
   LayoutDashboard,
   LockKeyhole,
   Menu,
+  Moon,
   Plus,
   Radar,
   Search,
@@ -23,6 +24,7 @@ import {
   ShieldCheck,
   Sparkles,
   Square,
+  Sun,
   Terminal,
   X,
 } from "lucide-react";
@@ -269,7 +271,7 @@ function SeverityPanel({ findings, onFilter }) {
           style={{
             background: findings.length
               ? `conic-gradient(${segments.join(",")})`
-              : "#30332d",
+              : "var(--line)",
           }}
           role="img"
           aria-label={SEVERITIES.map(
@@ -353,6 +355,15 @@ export default function App() {
   const [search, setSearch] = useState("");
   const [severity, setSeverity] = useState("all");
   const [apiKeyInput, setApiKeyInput] = useState(getApiKey);
+  const [theme, setTheme] = useState(() => {
+    try {
+      return localStorage.getItem("sentinal_theme") === "light"
+        ? "light"
+        : "dark";
+    } catch {
+      return "dark";
+    }
+  });
   const [toast, setToast] = useState("");
   const queryClient = useQueryClient();
   const health = useBackendHealth();
@@ -375,7 +386,19 @@ export default function App() {
     ? Math.max(...findings.map((f) => Number(f.severity_score) || 0))
     : null;
   const connected = health.isSuccess;
+  const apiUrl = import.meta.env.VITE_API_URL || "http://localhost:8000/api/v1";
+  const isProduction =
+    import.meta.env.PROD &&
+    !/\/\/(localhost|127\.0\.0\.1)(:|\/|$)/i.test(apiUrl);
   const scanStatus = scan?.status;
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try {
+      localStorage.setItem("sentinal_theme", theme);
+    } catch {
+      // Ignore storage errors in restricted browser contexts.
+    }
+  }, [theme]);
   useEffect(() => {
     if (
       !demo &&
@@ -386,6 +409,14 @@ export default function App() {
     }
   }, [demo, scanId, scanStatus, queryClient]);
   useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try {
+      localStorage.setItem("sentinal_theme", theme);
+    } catch {
+      // Ignore storage errors in restricted browser contexts.
+    }
+  }, [theme]);
+  useEffect(() => {
     if (!sidebar) return;
     const close = (event) => {
       if (event.key === "Escape") setSidebar(false);
@@ -394,6 +425,14 @@ export default function App() {
     return () => window.removeEventListener("keydown", close);
   }, [sidebar]);
   const notify = (message) => setToast(message);
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try {
+      localStorage.setItem("sentinal_theme", theme);
+    } catch {
+      // Ignore storage errors in restricted browser contexts.
+    }
+  }, [theme]);
   useEffect(() => {
     if (!toast) return;
     const t = setTimeout(() => setToast(""), 4500);
@@ -494,7 +533,9 @@ export default function App() {
           <div className="workspace-avatar">S</div>
           <div>
             <strong>Security workspace</strong>
-            <span>Local environment</span>
+            <span>
+              {isProduction ? "Production environment" : "Local environment"}
+            </span>
           </div>
           <LockKeyhole size={13} />
         </div>
@@ -550,12 +591,13 @@ export default function App() {
             </div>
             <p>
               {connected
-                ? "Backend is reachable. Connect your API key to access scans."
-                : "Connect your local backend to start assessing targets."}
+                ? getApiKey()
+                  ? "Authenticated session ready for target assessments."
+                  : "Engine reachable. Add your session API key to run scans."
+                : isProduction
+                  ? "Waiting for remote scan engine to wake up."
+                  : "Start your local backend to begin assessing targets."}
             </p>
-            <button onClick={() => setModal("settings")}>
-              Manage connection <ArrowUpRight size={13} />
-            </button>
           </div>
           <div className="operator">
             <div className="operator-avatar">
@@ -563,15 +605,10 @@ export default function App() {
             </div>
             <div>
               <strong>Security operator</strong>
-              <span>Local session · v2.2.0</span>
+              <span>
+                {isProduction ? "Cloud session" : "Local session"} · v2.2.0
+              </span>
             </div>
-            <button
-              onClick={() => setModal("settings")}
-              className="icon-button"
-              aria-label="Open session settings"
-            >
-              <Settings2 size={16} />
-            </button>
           </div>
         </div>
       </aside>
@@ -608,6 +645,27 @@ export default function App() {
               />
               <kbd>⌃ K</kbd>
             </label>
+            <span className="topbar-divider" />
+            <button
+              type="button"
+              className="theme-toggle"
+              aria-label={
+                theme === "light"
+                  ? "Switch to dark mode"
+                  : "Switch to light mode"
+              }
+              title={
+                theme === "light"
+                  ? "Switch to dark mode"
+                  : "Switch to light mode"
+              }
+              onClick={() =>
+                setTheme((t) => (t === "light" ? "dark" : "light"))
+              }
+            >
+              {theme === "light" ? <Moon size={15} /> : <Sun size={15} />}
+              <span>{theme === "light" ? "Dark" : "Light"}</span>
+            </button>
             <span className="topbar-divider" />
             <button
               className="session-button"
@@ -1051,8 +1109,13 @@ export default function App() {
       {modal === "settings" && (
         <Modal
           title="Connect your engine"
-          subtitle="Your browser session connects directly to the local scan backend."
+          subtitle={
+            isProduction
+              ? "Your browser session connects securely to the remote scan engine."
+              : "Your browser session connects directly to the local scan backend."
+          }
           onClose={() => setModal(null)}
+          wide
         >
           <div className="connection-summary">
             <Activity size={22} />
@@ -1065,7 +1128,13 @@ export default function App() {
                     : "Backend unavailable"}
               </strong>
               <p>
-                {import.meta.env.VITE_API_URL || "http://localhost:8000/api/v1"}
+                {isProduction
+                  ? connected
+                    ? "Authenticated API & WebSocket stream"
+                    : health.isPending
+                      ? "Checking engine status…"
+                      : "Engine sleeping or unreachable. Retry in a moment."
+                  : apiUrl}
               </p>
             </div>
             <button
@@ -1098,17 +1167,19 @@ export default function App() {
             <Check size={16} />
             Save session key
           </button>
-          <div className="settings-note">
-            <Terminal size={18} />
-            <div>
-              <strong>Start the local backend</strong>
-              <CommandSnippet command="uvicorn app.main:app --reload" />
-              <p>
-                Run from the backend directory with your environment configured.
-                See the project README for setup.
-              </p>
+          {!isProduction && (
+            <div className="settings-note">
+              <Terminal size={18} />
+              <div>
+                <strong>Start the local backend</strong>
+                <CommandSnippet command="uvicorn app.main:app --reload" />
+                <p>
+                  Run from the backend directory with your environment
+                  configured. See the project README for setup.
+                </p>
+              </div>
             </div>
-          </div>
+          )}
         </Modal>
       )}
       {modal === "guide" && (
