@@ -7,10 +7,10 @@ sanitize_log_message()     — escapes HTML-special chars from scan payloads bef
                              WebSocket streaming (prevents XSS in devtools / extensions).
 """
 
-from collections import defaultdict, deque
 import html
 import re
 import time
+from collections import defaultdict, deque
 from typing import ClassVar
 
 from starlette.middleware.base import BaseHTTPMiddleware
