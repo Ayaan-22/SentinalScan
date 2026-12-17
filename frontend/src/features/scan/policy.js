@@ -19,9 +19,22 @@ export function buildPolicy(config, excludedPaths = []) {
 
 export function capturedPages(config) {
   if (!config.captured_content) throw new Error("Paste captured HTML for passive analysis. Passive mode makes no target requests.");
+  let headers = null;
+  if (config.captured_headers.trim()) {
+    let parsed;
+    try {
+      parsed = JSON.parse(config.captured_headers);
+    } catch {
+      throw new Error("Captured response headers must be a valid JSON object.");
+    }
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      throw new Error("Captured response headers must be a JSON object of header names and values.");
+    }
+    headers = parsed;
+  }
   return [{
     url: config.target_url,
     content: config.captured_content,
-    headers: config.captured_headers.trim() ? JSON.parse(config.captured_headers) : null,
+    headers,
   }];
 }

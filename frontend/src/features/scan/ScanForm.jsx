@@ -278,7 +278,7 @@ export function ScanForm({ onScanStarted, onStop, isScanning, stopPending }) {
                 <label key={key}>
                   <span className="field-label">{label}</span>
                   <textarea
-                    rows={key === "exclude_paths_str" ? 3 : 2}
+                    rows={3}
                     value={options[key]}
                     onChange={(e) => update(key, e.target.value)}
                     placeholder={placeholder}

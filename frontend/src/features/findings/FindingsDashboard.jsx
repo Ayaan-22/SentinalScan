@@ -52,11 +52,11 @@ export function FindingsDashboard({
     )
     .sort((a, b) =>
       sort === "score"
-        ? b.severity_score - a.severity_score
+        ? (Number(b.severity_score) || 0) - (Number(a.severity_score) || 0)
         : sort === "recent"
           ? (b.timestamp || 0) - (a.timestamp || 0)
           : sort === "url"
-            ? a.url.localeCompare(b.url)
+            ? String(a.url || "").localeCompare(String(b.url || ""))
             : (rank[a.severity_level] ?? 5) - (rank[b.severity_level] ?? 5),
     );
   const perPage = 10;

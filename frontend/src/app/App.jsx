@@ -192,7 +192,7 @@ function SurfaceMap({ scan, findings, scanning }) {
     ["Security headers", "Missing Security Headers", 22, 23],
     ["SQL injection", "SQL Injection", 77, 23],
     ["Cross-site scripting", "Cross-Site Scripting (XSS)", 84, 68],
-    ["CSRF", "Cross-Site Request Forgery (CSRF)", 50, 86],
+    ["CSRF", "Cross-Site Request Forgery (CSRF)", 50, 76],
     ["Sensitive files", "Sensitive File Exposure", 16, 68],
   ];
   return (
@@ -304,7 +304,7 @@ function SeverityPanel({ findings, onFilter }) {
 
 function ScanActivity({ scans }) {
   const recent = scans.slice(0, 12).reverse();
-  const max = Math.max(1, ...recent.map((s) => s.vulnerabilities_count));
+  const max = Math.max(1, ...recent.map((s) => s.vulnerabilities_count || 0));
   return (
     <section className="panel activity-panel">
       <div className="panel-heading">
@@ -393,6 +393,10 @@ export default function App() {
   const scanStatus = scan?.status;
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) {
+      themeMeta.setAttribute("content", theme === "light" ? "#f4f6f0" : "#171a14");
+    }
     try {
       localStorage.setItem("sentinal_theme", theme);
     } catch {
@@ -409,14 +413,6 @@ export default function App() {
     }
   }, [demo, scanId, scanStatus, queryClient]);
   useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    try {
-      localStorage.setItem("sentinal_theme", theme);
-    } catch {
-      // Ignore storage errors in restricted browser contexts.
-    }
-  }, [theme]);
-  useEffect(() => {
     if (!sidebar) return;
     const close = (event) => {
       if (event.key === "Escape") setSidebar(false);
@@ -425,14 +421,6 @@ export default function App() {
     return () => window.removeEventListener("keydown", close);
   }, [sidebar]);
   const notify = (message) => setToast(message);
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    try {
-      localStorage.setItem("sentinal_theme", theme);
-    } catch {
-      // Ignore storage errors in restricted browser contexts.
-    }
-  }, [theme]);
   useEffect(() => {
     if (!toast) return;
     const t = setTimeout(() => setToast(""), 4500);
@@ -453,6 +441,7 @@ export default function App() {
     setSidebar(false);
     setSearch("");
     setSeverity("all");
+    window.scrollTo(0, 0);
   };
   const selectScan = (id) => {
     setSelectedId(id);
@@ -635,7 +624,7 @@ export default function App() {
               <input
                 id="workspace-search"
                 aria-label="Search findings or scans"
-                placeholder="Search the workspace…"
+                placeholder="Search…"
                 value={search}
                 onChange={(e) => {
                   setSearch(e.target.value);

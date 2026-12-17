@@ -196,6 +196,8 @@ input[type="checkbox"]:focus-visible {
   padding: 30px 18px 0;
   display: flex;
   flex-direction: column;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 .brand {
   display: flex;
@@ -779,7 +781,7 @@ h1 > span:not(.heading-dot) {
   border-bottom: 1px solid #2b3323;
 }
 .surface-map {
-  height: 265px;
+  height: 280px;
   position: relative;
   overflow: hidden;
 }
@@ -807,7 +809,7 @@ h1 > span:not(.heading-dot) {
 .map-center {
   position: absolute;
   left: 50%;
-  top: 48%;
+  top: 44%;
   transform: translate(-50%, -50%);
   display: flex;
   flex-direction: column;
@@ -2978,12 +2980,19 @@ h1 > span:not(.heading-dot) {
 @media (max-width: 1000px) {
   .topbar {
     height: 61px;
+    padding: 0 20px;
   }
   .global-search input {
     width: 115px;
   }
   .global-search kbd {
     display: none;
+  }
+  .theme-toggle > span {
+    display: none;
+  }
+  .session-button {
+    white-space: nowrap;
   }
   .topbar-right {
     gap: 10px;
@@ -4627,6 +4636,8 @@ textarea::placeholder {
 }
 .filter-tabs {
   gap: 7px;
+  flex-wrap: wrap;
+  overflow: visible;
 }
 .filter-tabs button {
   padding: 9px 12px;
@@ -5287,6 +5298,7 @@ textarea::placeholder {
 }
 .policy-summary { overflow-wrap: anywhere; font-size: 14px; line-height: 1.6; }
 .policy-summary p { margin: 6px 0; }
+.current-scan .policy-summary { margin: 0 20px 16px; }
 
 /* ── Theme toggle & Light mode ───────────────────────────────────────────── */
 .theme-toggle {
@@ -6173,8 +6185,8 @@ input[type="checkbox"]::after {
   padding: 16px 15px;
 }
 .authorization input[type="checkbox"] {
-  margin-top: 1px;
-  align-self: flex-start;
+  margin-top: 0;
+  align-self: center;
 }
 .toggle-card {
   padding: 15px 14px;
@@ -6212,4 +6224,86 @@ input[type="checkbox"]::after {
 .scan-submit .button {
   min-height: 44px;
   padding: 0 22px;
+}
+
+/* ── Additional Light Mode & Contrast Fixes ──────────────────────────────── */
+:root[data-theme="light"] .metric-card.coral .metric-value {
+  color: var(--coral);
+}
+:root[data-theme="light"] .warning-text {
+  color: #b45309 !important;
+}
+:root[data-theme="light"] .report-stats {
+  color: #4d5b40;
+}
+:root[data-theme="light"] .report-stats b {
+  color: #181d14;
+}
+:root[data-theme="light"] .demo-log {
+  border-bottom-color: var(--line);
+}
+:root[data-theme="light"] .demo-log > span {
+  color: #4e5d41;
+}
+:root[data-theme="light"] .demo-log p {
+  color: #1d2417;
+}
+:root[data-theme="light"] .console-end {
+  color: #4e5d41;
+}
+:root[data-theme="light"] .console-panel .text-slate-200,
+:root[data-theme="light"] .console-panel .text-slate-300 {
+  color: #1d2417;
+}
+:root[data-theme="light"] .console-panel .text-yellow-300 {
+  color: #a16207;
+}
+:root[data-theme="light"] .console-panel .text-red-300,
+:root[data-theme="light"] .console-panel .text-red-400 {
+  color: #b91c1c;
+}
+:root[data-theme="light"] .console-panel .text-green-300 {
+  color: #365314;
+}
+:root[data-theme="light"] .console-panel .bg-green-500\/10 {
+  background: #eef6e0;
+}
+:root[data-theme="light"] .console-panel .border-green-500\/30 {
+  border-color: #b8d391;
+}
+:root[data-theme="light"] .console-panel .bg-yellow-500\/10 {
+  background: #fefce8;
+}
+:root[data-theme="light"] .console-panel .border-yellow-500\/30 {
+  border-color: #fde047;
+}
+:root[data-theme="light"] .console-panel .bg-blue-500\/10 {
+  background: #eff6ff;
+}
+:root[data-theme="light"] .console-panel .border-blue-500\/30 {
+  border-color: #bfdbfe;
+}
+:root[data-theme="light"] .advanced-config {
+  background: #f6f8f2;
+  border-color: var(--line);
+}
+:root[data-theme="light"] .internal-toggle {
+  background: #fef9e7;
+  border-color: #e5d292;
+}
+:root[data-theme="light"] .internal-toggle strong {
+  color: #6b4f08;
+}
+:root[data-theme="light"] .internal-toggle > div > span {
+  color: #5c4b1e;
+}
+:root[data-theme="light"] .advanced-textareas textarea {
+  background: #ffffff;
+  border-color: #cfd8c7;
+  color: #181d14;
+}
+:root[data-theme="light"] .policy-summary {
+  background: #f7f9f3;
+  border-color: var(--line);
+  color: #232b1c;
 }
