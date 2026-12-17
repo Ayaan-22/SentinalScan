@@ -189,3 +189,59 @@
     transition: none;
   }
 }
+
+/* ── Light Mode for Custom Select ────────────────────────────────────────── */
+:root[data-theme="light"] .select-trigger {
+  background: #ffffff;
+  border-color: #cbd5c2;
+  color: #181d14;
+}
+:root[data-theme="light"] .select-trigger:hover:not(:disabled) {
+  background: #f3f7ec;
+  border-color: #8ca860;
+}
+:root[data-theme="light"] .select-trigger.is-open {
+  background: #ffffff;
+  border-color: #4d7c0f;
+  box-shadow: 0 0 0 2px #4d7c0f1f;
+}
+:root[data-theme="light"] .select-trigger > svg {
+  color: #4f5d42;
+}
+:root[data-theme="light"] .select-value small,
+:root[data-theme="light"] .select-option-copy small {
+  color: #536146;
+}
+:root[data-theme="light"] .select-popover {
+  background: #ffffff;
+  border-color: #c5d2ba;
+  box-shadow:
+    0 18px 42px rgba(24, 29, 20, 0.14),
+    0 0 0 1px rgba(24, 29, 20, 0.05);
+  color: #181d14;
+}
+:root[data-theme="light"] .select-menu-label {
+  border-bottom-color: #e1e7da;
+  color: #3d4a31;
+}
+:root[data-theme="light"] .select-menu-label > span {
+  color: #5a674d;
+}
+:root[data-theme="light"] .select-options {
+  scrollbar-color: #b4c2a4 #f4f6f0;
+}
+:root[data-theme="light"] .select-option {
+  color: #232b1c;
+}
+:root[data-theme="light"] .select-option.is-selected {
+  color: #2f4d08;
+  font-weight: 600;
+}
+:root[data-theme="light"] .select-option.is-selected > svg {
+  color: #4d7c0f;
+}
+:root[data-theme="light"] .select-option.is-active {
+  background: #edf4e2;
+  border-color: #b7cf92;
+  color: #181d14;
+}
