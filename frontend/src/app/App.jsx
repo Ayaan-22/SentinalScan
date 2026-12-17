@@ -59,6 +59,40 @@ const NAV = [
   ["reports", "Reports", FileText],
 ];
 
+const VIEW_SEO = {
+  overview: {
+    title: "SentinalScan — Automated Web Vulnerability Scanner & Security Dashboard",
+    description:
+      "SentinalScan is an automated web vulnerability scanner and security intelligence dashboard. Detect reflected XSS, SQL injection, CSRF, missing security headers, and sensitive file exposures.",
+  },
+  findings: {
+    title: "Findings — SentinalScan Vulnerability Dashboard",
+    description:
+      "Inspect detected web vulnerabilities, severity scores, evidence, and remediation guidance across XSS, SQL injection, CSRF, security headers, and sensitive files.",
+  },
+  scans: {
+    title: "Scan History — SentinalScan",
+    description:
+      "Review past and active web vulnerability assessments, target scopes, completion status, and discovered findings in SentinalScan.",
+  },
+  logs: {
+    title: "Live Console — SentinalScan",
+    description:
+      "Follow real-time web crawler discovery and vulnerability detection logs over an authenticated WebSocket stream.",
+  },
+  reports: {
+    title: "Security Reports — SentinalScan",
+    description:
+      "Export structured JSON and CSV vulnerability assessment reports with findings, evidence, and remediation steps.",
+  },
+};
+
+function getInitialView() {
+  if (typeof window === "undefined") return "overview";
+  const param = new URLSearchParams(window.location.search).get("view");
+  return NAV.some(([id]) => id === param) ? param : "overview";
+}
+
 function Modal({ title, subtitle, onClose, children, wide = false }) {
   const ref = useRef(null);
   const closeRef = useRef(onClose);
@@ -347,7 +381,7 @@ function ScanActivity({ scans }) {
 }
 
 export default function App() {
-  const [view, setView] = useState("overview");
+  const [view, setView] = useState(getInitialView);
   const [selectedId, setSelectedId] = useState(null);
   const [demo, setDemo] = useState(false);
   const [modal, setModal] = useState(null);
@@ -391,6 +425,38 @@ export default function App() {
     import.meta.env.PROD &&
     !/\/\/(localhost|127\.0\.0\.1)(:|\/|$)/i.test(apiUrl);
   const scanStatus = scan?.status;
+  useEffect(() => {
+    const seo = VIEW_SEO[view] || VIEW_SEO.overview;
+    document.title = seo.title;
+
+    const descMeta = document.querySelector('meta[name="description"]');
+    if (descMeta) descMeta.setAttribute("content", seo.description);
+
+    const base = (import.meta.env.VITE_SITE_URL || window.location.origin)
+      .trim()
+      .replace(/\/+$/, "");
+    const pathWithQuery = view === "overview" ? "/" : `/?view=${view}`;
+    const canonicalUrl = `${base}${pathWithQuery}`;
+
+    let canonicalLink = document.getElementById("canonical-link");
+    if (!canonicalLink) {
+      canonicalLink = document.createElement("link");
+      canonicalLink.id = "canonical-link";
+      canonicalLink.rel = "canonical";
+      document.head.appendChild(canonicalLink);
+    }
+    canonicalLink.setAttribute("href", canonicalUrl);
+
+    const ogUrlMeta = document.getElementById("og-url-meta");
+    if (ogUrlMeta) ogUrlMeta.setAttribute("content", canonicalUrl);
+
+    const currentParam = new URLSearchParams(window.location.search).get("view");
+    const expectedParam = view === "overview" ? null : view;
+    if (currentParam !== expectedParam) {
+      window.history.replaceState(null, "", pathWithQuery);
+    }
+  }, [view]);
+
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     const themeMeta = document.querySelector('meta[name="theme-color"]');

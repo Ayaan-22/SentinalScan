@@ -2,28 +2,119 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/sentinal.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SentinalScan — Automated Web Vulnerability Scanner &amp; Security Dashboard</title>
     <meta
       name="description"
-      content="SentinalScan: Automated web vulnerability scanner. Detect XSS, SQL Injection, CSRF, missing security headers, and sensitive file exposures."
+      content="SentinalScan is an automated web vulnerability scanner and security intelligence dashboard. Detect reflected XSS, SQL injection, CSRF, missing security headers, and sensitive file exposures."
     />
-    <meta name="theme-color" content="#171a14" />
+    <meta
+      name="keywords"
+      content="SentinalScan, web vulnerability scanner, automated security testing, XSS scanner, SQL injection detection, CSRF audit, security headers, sensitive file exposure, DAST, application security"
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="author" content="SentinalScan" />
+    <meta name="application-name" content="SentinalScan" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#171a14" />
     <meta
       name="google-site-verification"
       content="w3PLqfI3bb8034M8-5lJpxxHNua52GjhLcb5C7VgeL8"
     />
+
+    <!-- __CANONICAL_LINK__ -->
+    <link rel="icon" type="image/svg+xml" href="/sentinal.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SentinalScan" />
+    <meta property="og:locale" content="en_US" />
+    <meta
+      property="og:title"
+      content="SentinalScan — Automated Web Vulnerability Scanner"
+    />
+    <meta
+      property="og:description"
+      content="Automated web vulnerability scanner for authorized security testing. Detect reflected XSS, SQL injection, CSRF, missing security headers, and sensitive file exposures."
+    />
+    <meta property="og:url" content="/" id="og-url-meta" />
+    <meta property="og:image" content="/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="SentinalScan Automated Web Vulnerability Scanner Dashboard"
+    />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="SentinalScan — Automated Web Vulnerability Scanner"
+    />
+    <meta
+      name="twitter:description"
+      content="Detect reflected XSS, SQL injection, CSRF, missing security headers, and sensitive file exposures in authorized security assessments."
+    />
+    <meta name="twitter:image" content="/og-image.png" />
+    <meta
+      name="twitter:image:alt"
+      content="SentinalScan Automated Web Vulnerability Scanner Dashboard"
+    />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "SentinalScan",
+        "applicationCategory": "SecurityApplication",
+        "operatingSystem": "Web",
+        "softwareVersion": "2.2.0",
+        "description": "Automated web vulnerability scanner for authorized security testing. Detects reflected XSS, SQL injection, CSRF protection gaps, missing security headers, and sensitive file exposures.",
+        "featureList": [
+          "Reflected XSS detection",
+          "SQL injection analysis",
+          "CSRF protection inspection",
+          "Security response header auditing",
+          "Sensitive file exposure checks",
+          "Live WebSocket scan console",
+          "JSON and CSV security report export"
+        ]
+      }
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;450;500;550;600;650;700;800&display=swap"
       rel="stylesheet"
     />
-    <title>SentinalScan</title>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <main style="max-width:720px;margin:48px auto;padding:24px;font-family:system-ui,sans-serif;line-height:1.6;">
+        <h1>SentinalScan — Automated Web Vulnerability Scanner</h1>
+        <p>
+          SentinalScan is an automated web vulnerability scanner and security intelligence
+          dashboard for authorized security testing.
+        </p>
+        <h2>Core Capabilities</h2>
+        <ul>
+          <li>Reflected Cross-Site Scripting (XSS) detection</li>
+          <li>SQL Injection (SQLi) response and error analysis</li>
+          <li>Cross-Site Request Forgery (CSRF) form inspection</li>
+          <li>HTTP Security Response Header auditing</li>
+          <li>Sensitive file and configuration exposure checks</li>
+          <li>Live WebSocket scan console with JSON and CSV report export</li>
+        </ul>
+        <p>Please enable JavaScript to use the interactive SentinalScan workspace.</p>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

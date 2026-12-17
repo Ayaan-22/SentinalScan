@@ -1,0 +1,32 @@
+{
+  "name": "SentinalScan — Automated Web Vulnerability Scanner",
+  "short_name": "SentinalScan",
+  "description": "Automated web vulnerability scanner and security intelligence dashboard. Detect reflected XSS, SQL injection, CSRF, missing security headers, and sensitive file exposures.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#171a14",
+  "theme_color": "#171a14",
+  "categories": ["security", "developer", "utilities"],
+  "icons": [
+    {
+      "src": "/sentinal.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

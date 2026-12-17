@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Allow all public workspace views; disallow API endpoints if proxied on same origin
+Disallow: /api/
+Disallow: /ws/
+
+Sitemap: /sitemap.xml
