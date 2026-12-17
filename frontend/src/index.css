@@ -6150,3 +6150,66 @@ textarea::placeholder {
   border-color: #bfd2a1;
   color: #2f4d08;
 }
+
+/* ── Checkbox, Toggle & Button Sizing Polish ─────────────────────────────── */
+input[type="radio"],
+input[type="checkbox"],
+.authorization input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+}
+input[type="radio"]::after {
+  width: 9px;
+  height: 9px;
+}
+input[type="checkbox"]::after {
+  width: 5px;
+  height: 10px;
+}
+.authorization {
+  align-items: center;
+  gap: 12px;
+  padding: 16px 15px;
+}
+.authorization input[type="checkbox"] {
+  margin-top: 1px;
+  align-self: flex-start;
+}
+.toggle-card {
+  padding: 15px 14px;
+  gap: 14px;
+}
+.toggle-card input {
+  right: 14px;
+  width: 38px;
+  height: 22px;
+}
+.toggle-track {
+  width: 38px;
+  height: 22px;
+  border-radius: 999px;
+}
+.toggle-track:after {
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+}
+.toggle-card input:checked + .toggle-track:after {
+  transform: translateX(16px);
+}
+.button {
+  min-height: 42px;
+  padding: 0 18px;
+  font-size: 0.875rem;
+}
+.button.small {
+  min-height: 36px;
+  padding: 0 13px;
+  font-size: 0.8125rem;
+}
+.scan-submit .button {
+  min-height: 44px;
+  padding: 0 22px;
+}

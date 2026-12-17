@@ -11,6 +11,7 @@ from collections import defaultdict, deque
 import html
 import re
 import time
+from typing import ClassVar
 
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.requests import Request
@@ -130,7 +131,7 @@ class MaxBodySizeMiddleware(BaseHTTPMiddleware):
 class RateLimitMiddleware(BaseHTTPMiddleware):
     """In-memory sliding-window rate limiter for API routes and failed auth."""
 
-    _instances: list["RateLimitMiddleware"] = []
+    _instances: ClassVar[list["RateLimitMiddleware"]] = []
 
     def __init__(self, app):
         super().__init__(app)
