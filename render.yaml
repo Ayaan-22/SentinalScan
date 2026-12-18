@@ -4,12 +4,8 @@ services:
     runtime: docker
     rootDir: backend
     dockerfilePath: ./Dockerfile
-    plan: starter
+    plan: free
     healthCheckPath: /health
-    disk:
-      name: sentinal-data
-      mountPath: /app/data
-      sizeGB: 1
     envVars:
       - key: PORT
         value: "8000"
@@ -24,6 +20,7 @@ services:
       - key: SENTINAL_ENABLE_DOCS
         value: "false"
       - key: SENTINAL_SCAN_POLICY_DB
+        # Render Free has ephemeral storage; this database resets after spin-down or restart.
         value: /app/data/scan-policy.sqlite3
       - key: SENTINAL_BACKEND_CORS_ORIGINS
         sync: false
