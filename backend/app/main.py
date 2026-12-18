@@ -202,4 +202,14 @@ async def websocket_logs(websocket: WebSocket, scan_id: str):
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run("app.main:app", host=settings.HOST, port=settings.PORT, reload=True)
+    import os
+
+    # Honor the platform-assigned port when launched as a Python module/script.
+    # Render's Dockerfile has its own command, but local and alternate platform
+    # entry points should use the same externally reachable binding.
+    uvicorn.run(
+        "app.main:app",
+        host=os.environ.get("HOST", "0.0.0.0"),
+        port=int(os.environ.get("PORT", settings.PORT)),
+        reload=os.environ.get("RELOAD", "").lower() == "true",
+    )
