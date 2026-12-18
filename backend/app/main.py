@@ -35,9 +35,22 @@ async def lifespan(app: FastAPI):
         f"SentinalScan API starting up - key entropy OK ({len(settings.API_KEY)} chars)"
     )
     logger.warning("Authorized testing only. Scan only systems you own or have explicit permission to test.")
-    yield
-    # ── Shutdown ──────────────────────────────────────────────────────────────
-    logger.info("SentinalScan API shutting down...")
+    try:
+        yield
+    finally:
+        # Render sends SIGTERM during deploys/restarts. Cancel scans and let
+        # their engine finally blocks close outbound clients before exit.
+        logger.info("SentinalScan API shutting down; stopping active scans")
+        tasks = [task for task in scan_manager.tasks.values() if not task.done()]
+        for task in tasks:
+            task.cancel()
+        if tasks:
+            try:
+                await asyncio.wait_for(
+                    asyncio.gather(*tasks, return_exceptions=True), timeout=8.0
+                )
+            except TimeoutError:
+                logger.warning("Timed out waiting for active scans to stop")
 
 app = FastAPI(
     title=settings.PROJECT_NAME,
@@ -130,6 +143,14 @@ app.include_router(api_router, prefix=settings.API_V1_STR)
 
 @app.get("/health")
 def health_check():
+    try:
+        scan_manager.authorization_store.check_health()
+    except Exception:
+        logger.exception("Health check failed for the scan policy database")
+        return JSONResponse(
+            status_code=503,
+            content={"status": "unavailable", "dependency": "scan_policy_database"},
+        )
     return {"status": "ok", "version": APP_VERSION, "project": settings.PROJECT_NAME}
 
 

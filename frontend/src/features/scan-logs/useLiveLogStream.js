@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { getApiKey, scanApi, WS_BASE } from "../../services/api";
 
-const MAX_RETRIES = 4;
 const STORAGE_PREFIX = "sentinalscan.logs.";
 
 function logKey(log) {
@@ -144,15 +143,13 @@ export function useLiveLogStream(scanId, isScanning, statusLogs = []) {
 
       socket.onclose = () => {
         if (cancelled) return;
-        if (isScanningRef.current && retryRef.current < MAX_RETRIES) {
+        if (isScanningRef.current) {
           retryRef.current += 1;
           setConnectionStatus("Reconnecting");
           retryTimerRef.current = window.setTimeout(
             connect,
-            Math.min(1000 * retryRef.current, 5000)
+            Math.min(1000 * 2 ** Math.min(retryRef.current - 1, 5), 30000)
           );
-        } else if (isScanningRef.current) {
-          setConnectionStatus("Polling fallback");
         } else {
           setConnectionStatus("Closed");
           fetchRestLogs();

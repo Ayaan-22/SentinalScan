@@ -20,10 +20,16 @@ class AuthorizationStore:
     def __init__(self, path: str | Path | None = None):
         self.path = Path(path or settings.SCAN_POLICY_DB)
 
+    def check_health(self) -> None:
+        """Verify SQLite can open the configured policy database."""
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        with sqlite3.connect(self.path, timeout=1.0) as db:
+            db.execute("SELECT 1").fetchone()
+
     @contextmanager
     def _connect(self):
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        db = sqlite3.connect(self.path)
+        db = sqlite3.connect(self.path, timeout=2.0)
         db.row_factory = sqlite3.Row
         db.execute("CREATE TABLE IF NOT EXISTS policies (id TEXT PRIMARY KEY, document TEXT NOT NULL)")
         db.execute("""CREATE TABLE IF NOT EXISTS requests (

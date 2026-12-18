@@ -4,6 +4,37 @@ const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:8000/api/v1";
 export const WS_BASE = import.meta.env.VITE_WS_URL || "ws://localhost:8000";
 const SESSION_KEY = "sentinalscan.apiKey";
 
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+function isTransientReadError(error) {
+  const status = error?.response?.status;
+  return !status || status === 429 || status === 502 || status === 503 || status === 504;
+}
+
+async function getWithRetry(url, config = {}, attempts = 3) {
+  let lastError;
+  for (let attempt = 0; attempt < attempts; attempt += 1) {
+    try {
+      return await axios.get(url, { timeout: 12000, ...config });
+    } catch (error) {
+      lastError = error;
+      if (attempt === attempts - 1 || !isTransientReadError(error)) throw error;
+      const retryAfter = Number(error?.response?.headers?.["retry-after"]);
+      const delay = Number.isFinite(retryAfter) && retryAfter > 0
+        ? Math.min(retryAfter * 1000, 8000)
+        : Math.min(1000 * 2 ** attempt, 4000);
+      await sleep(delay);
+    }
+  }
+  throw lastError;
+}
+
+async function apiGet(path) {
+  return getWithRetry(`${API_BASE.replace(/\/$/, "")}${path}`, {
+    headers: getApiKey() ? { "X-API-Key": getApiKey() } : {},
+  });
+}
+
 function getApiRoot() {
   return API_BASE.replace(/\/api\/v1\/?$/, "");
 }
@@ -83,7 +114,7 @@ export const scanApi = {
     return data;
   },
   health: async () => {
-    const { data } = await axios.get(`${getApiRoot()}/health`, { timeout: 10000 });
+    const { data } = await getWithRetry(`${getApiRoot()}/health`);
     return data;
   },
 
@@ -95,7 +126,7 @@ export const scanApi = {
   },
   
   list: async () => {
-    const { data } = await api.get("/scan/");
+    const { data } = await apiGet("/scan/");
     return data;
   },
 
@@ -107,19 +138,19 @@ export const scanApi = {
 
   getStatus: async (scanId) => {
     if (!scanId) throw new Error("Scan ID required to get status");
-    const { data } = await api.get(`/scan/${scanId}`);
+    const { data } = await apiGet(`/scan/${scanId}`);
     return data;
   },
 
   getResults: async (scanId) => {
     if (!scanId) throw new Error("Scan ID required to get results");
-    const { data } = await api.get(`/scan/${scanId}/results`);
+    const { data } = await apiGet(`/scan/${scanId}/results`);
     return data;
   },
 
   getLogs: async (scanId) => {
     if (!scanId) return [];
-    const { data } = await api.get(`/scan/${scanId}/logs`);
+    const { data } = await apiGet(`/scan/${scanId}/logs`);
     return data;
   },
 };

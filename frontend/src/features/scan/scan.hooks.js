@@ -7,7 +7,8 @@ export function useBackendHealth() {
     queryKey: ["backendHealth"],
     queryFn: () => scanApi.health(),
     refetchInterval: 5000,
-    retry: 1,
+    // scanApi.health performs bounded retries for transient gateway errors.
+    retry: false,
   });
 }
 
