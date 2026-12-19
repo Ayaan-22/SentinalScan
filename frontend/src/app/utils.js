@@ -18,14 +18,14 @@ export function hostname(url) {
   try {
     return new URL(url).hostname;
   } catch {
-    return url || "—";
+    return url || "N/A";
   }
 }
 export function formatDate(date) {
-  if (!date) return "—";
+  if (!date) return "N/A";
   const d = new Date(date);
   return Number.isNaN(d.getTime())
-    ? "—"
+    ? "N/A"
     : d.toLocaleString(undefined, {
         month: "short",
         day: "numeric",

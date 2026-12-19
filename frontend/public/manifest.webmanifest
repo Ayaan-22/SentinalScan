@@ -1,5 +1,5 @@
 {
-  "name": "SentinalScan — Automated Web Vulnerability Scanner",
+  "name": "SentinalScan: Automated Web Vulnerability Scanner",
   "short_name": "SentinalScan",
   "description": "Automated web vulnerability scanner and security intelligence dashboard. Detect reflected XSS, SQL injection, CSRF, missing security headers, and sensitive file exposures.",
   "start_url": "/",

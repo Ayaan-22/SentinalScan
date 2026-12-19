@@ -61,27 +61,27 @@ const NAV = [
 
 const VIEW_SEO = {
   overview: {
-    title: "SentinalScan — Automated Web Vulnerability Scanner & Security Dashboard",
+    title: "SentinalScan: Automated Web Vulnerability Scanner & Security Dashboard",
     description:
       "SentinalScan is an automated web vulnerability scanner and security intelligence dashboard. Detect reflected XSS, SQL injection, CSRF, missing security headers, and sensitive file exposures.",
   },
   findings: {
-    title: "Findings — SentinalScan Vulnerability Dashboard",
+    title: "Findings | SentinalScan Vulnerability Dashboard",
     description:
       "Inspect detected web vulnerabilities, severity scores, evidence, and remediation guidance across XSS, SQL injection, CSRF, security headers, and sensitive files.",
   },
   scans: {
-    title: "Scan History — SentinalScan",
+    title: "Scan History | SentinalScan",
     description:
       "Review past and active web vulnerability assessments, target scopes, completion status, and discovered findings in SentinalScan.",
   },
   logs: {
-    title: "Live Console — SentinalScan",
+    title: "Live Console | SentinalScan",
     description:
       "Follow real-time web crawler discovery and vulnerability detection logs over an authenticated WebSocket stream.",
   },
   reports: {
-    title: "Security Reports — SentinalScan",
+    title: "Security Reports | SentinalScan",
     description:
       "Export structured JSON and CSV vulnerability assessment reports with findings, evidence, and remediation steps.",
   },
@@ -838,7 +838,7 @@ export default function App() {
                 />
                 <Metric
                   label="HIGHEST SEVERITY"
-                  value={highest === null ? "—" : highest.toFixed(1)}
+                  value={highest === null ? "N/A" : highest.toFixed(1)}
                   suffix={highest === null ? "" : "/ 10"}
                   icon={Crosshair}
                   note={
@@ -917,7 +917,7 @@ export default function App() {
                   <dl className="scan-details">
                     <div>
                       <dt>Scan identifier</dt>
-                      <dd className="mono">{scan?.scan_id || "—"}</dd>
+                      <dd className="mono">{scan?.scan_id || "N/A"}</dd>
                     </div>
                     <div>
                       <dt>Started</dt>
@@ -930,7 +930,7 @@ export default function App() {
                           ? formatDate(scan.end_time)
                           : scanning
                             ? "In progress"
-                            : "—"}
+                            : "N/A"}
                       </dd>
                     </div>
                     <div>

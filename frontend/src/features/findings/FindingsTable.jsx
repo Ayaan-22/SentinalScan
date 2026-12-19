@@ -67,7 +67,7 @@ export function FindingsTable({ findings }) {
                   <i />
                   {f.severity_level || "Unknown"}
                 </span>
-                <b>{Number.isFinite(score) ? score.toFixed(1) : "—"}</b>
+                <b>{Number.isFinite(score) ? score.toFixed(1) : "N/A"}</b>
               </span>
               <span className="finding-title">
                 <strong>{f.vuln_type}</strong>
